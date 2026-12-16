@@ -6,7 +6,7 @@
     <title>스피치 랩 (Speech Lab) - 스마트 스피치 훈련 & 점검</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Pretendard & Inter -->
+    <!-- Google Fonts: Noto Sans KR & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -92,7 +92,7 @@
             </span>
         </header>
 
-        <!-- 중앙 메인 히어로 콘텐츠 (은색 메탈릭 마이크 일러스트 + 타이틀 + 진입 CTA) -->
+        <!-- 중앙 메인 히어로 콘텐츠 -->
         <main class="relative z-10 max-w-4xl w-full mx-auto px-6 py-8 flex flex-col items-center text-center my-auto">
             <!-- 입체 은색 스튜디오 마이크 SVG 일러스트 -->
             <div class="relative mb-6 flex items-center justify-center">
@@ -100,7 +100,6 @@
                 <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-white/15 to-white/5 backdrop-blur-md border border-white/25 shadow-2xl flex items-center justify-center">
                     <svg viewBox="0 0 160 160" class="w-32 h-32 sm:w-36 sm:h-36 drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <!-- 은색 메탈릭 그라데이션 -->
                             <linearGradient id="silverBody" x1="45" y1="20" x2="115" y2="110" gradientUnits="userSpaceOnUse">
                                 <stop offset="0%" stop-color="#FFFFFF"/>
                                 <stop offset="28%" stop-color="#E2E8F0"/>
@@ -119,25 +118,19 @@
                                 <stop offset="100%" stop-color="#475569"/>
                             </linearGradient>
                         </defs>
-                        <!-- 좌우 음파 데코 -->
                         <path d="M32 56C25 65 25 79 32 88" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
                         <path d="M22 48C12 62 12 82 22 96" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
                         <path d="M128 56C135 65 135 79 128 88" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
                         <path d="M138 48C148 62 148 82 138 96" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
 
-                        <!-- 마이크 헤드 캡슐 (은색) -->
                         <rect x="60" y="22" width="40" height="66" rx="20" fill="url(#silverBody)" stroke="#F8FAFC" stroke-width="1.5"/>
-                        <!-- 그릴 메쉬 라인 -->
                         <line x1="65" y1="38" x2="95" y2="38" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
                         <line x1="63" y1="46" x2="97" y2="46" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
                         <line x1="63" y1="54" x2="97" y2="54" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
                         <line x1="65" y1="62" x2="95" y2="62" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-                        <!-- 중앙 메탈 링 -->
                         <rect x="58" y="67" width="44" height="6" rx="3" fill="url(#silverDark)"/>
 
-                        <!-- U자 쇼크마운트 암 -->
                         <path d="M48 68V74C48 91.6731 62.3269 106 80 106C97.6731 106 112 91.6731 112 74V68" stroke="url(#silverStand)" stroke-width="5.5" stroke-linecap="round"/>
-                        <!-- 스탠드 기둥 및 받침대 -->
                         <line x1="80" y1="106" x2="80" y2="132" stroke="url(#silverStand)" stroke-width="6" stroke-linecap="round"/>
                         <rect x="54" y="130" width="52" height="8" rx="4" fill="url(#silverBody)"/>
                     </svg>
@@ -157,10 +150,10 @@
 
             <!-- 진입 CTA 버튼 그룹 -->
             <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                <button onclick="enterWorkspace('routine-history')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-sky-50 text-brand-navy font-extrabold text-base shadow-xl shadow-blue-950/40 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                <button onclick="enterWorkspace('home')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-sky-50 text-brand-navy font-extrabold text-base shadow-xl shadow-blue-950/40 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
                     <span>🎙️ 스피치 훈련 시작하기</span>
                 </button>
-                <button onclick="enterWorkspace('prompter-report')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/12 hover:bg-white/20 text-white border border-white/25 font-bold text-sm backdrop-blur-md transition flex items-center justify-center gap-2">
+                <button onclick="enterWorkspace('prompter')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm backdrop-blur-md transition flex items-center justify-center gap-2">
                     <span>🎬 실전 프롬프터 & 쉐도잉 바로가기</span>
                 </button>
             </div>
@@ -177,37 +170,39 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 1. 메인 워크스페이스 헤더 & 2분할 화면 스위처 -->
+    <!-- 1. 메인 워크스페이스 헤더 & 4개 개별 탭 네비게이션 -->
     <!-- ===================================================================== -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- 로고 (클릭 시 파란색 기본 메인화면으로 복귀) -->
-            <button onclick="returnToLanding()" class="flex items-center gap-2.5 text-left group shrink-0" title="메인화면으로 돌아가기">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- 로고 -->
+            <button onclick="returnToLanding()" class="flex items-center gap-2 text-left group shrink-0" title="메인화면으로 돌아가기">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-navy to-brand-sky text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:scale-105 transition">
                     SL
                 </div>
-                <div class="hidden sm:block">
+                <div class="hidden md:block">
                     <div class="font-extrabold text-slate-900 text-base leading-none">스피치 랩</div>
                     <div class="text-[11px] font-semibold text-slate-400 mt-0.5">Speech Lab</div>
                 </div>
             </button>
 
-            <!-- 2분할 메인 화면 전환 세그먼트 컨트롤 -->
-            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 max-w-xl w-full">
-                <button onclick="switchMainView('routine-history')" id="nav-btn-routine-history" class="flex-1 py-2 px-3 rounded-lg bg-white text-brand-navy font-extrabold text-xs sm:text-sm shadow-2xs transition flex items-center justify-center gap-1.5">
+            <!-- 4개 개별 화면 전환 탭 바 -->
+            <nav class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 max-w-2xl w-full">
+                <button onclick="switchMainView('home')" id="nav-btn-home" class="py-2 px-1.5 sm:px-3 rounded-lg bg-white text-brand-navy font-extrabold text-[11px] sm:text-sm shadow-sm transition flex items-center justify-center gap-1 truncate">
                     <span>🏠 홈(루틴)</span>
-                    <span class="text-slate-300">|</span>
+                </button>
+                <button onclick="switchMainView('history')" id="nav-btn-history" class="py-2 px-1.5 sm:px-3 rounded-lg text-slate-600 hover:text-brand-navy font-bold text-[11px] sm:text-sm transition flex items-center justify-center gap-1 truncate">
                     <span>📈 훈련기록</span>
                 </button>
-                <button onclick="switchMainView('prompter-report')" id="nav-btn-prompter-report" class="flex-1 py-2 px-3 rounded-lg text-slate-600 hover:text-brand-navy font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                <button onclick="switchMainView('prompter')" id="nav-btn-prompter" class="py-2 px-1.5 sm:px-3 rounded-lg text-slate-600 hover:text-brand-navy font-bold text-[11px] sm:text-sm transition flex items-center justify-center gap-1 truncate">
                     <span>🎙️ 실전프롬프터</span>
-                    <span class="text-slate-300">|</span>
+                </button>
+                <button onclick="switchMainView('report')" id="nav-btn-report" class="py-2 px-1.5 sm:px-3 rounded-lg text-slate-600 hover:text-brand-navy font-bold text-[11px] sm:text-sm transition flex items-center justify-center gap-1 truncate">
                     <span>📊 AI분석리포트</span>
                 </button>
             </nav>
 
             <!-- 연속 훈련 뱃지 -->
-            <div class="hidden md:flex items-center gap-2 shrink-0">
+            <div class="hidden lg:flex items-center gap-2 shrink-0">
                 <span class="text-xs font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full">
                     🔥 7일 연속 훈련 중
                 </span>
@@ -216,411 +211,445 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 2. 첫 번째 분할 화면: [좌] 홈(워밍업 루틴 & 유튜브 처방전) / [우] 훈련기록 -->
+    <!-- 2-1. [탭 1] 홈(루틴): 워밍업 루틴 & 오늘의 5분 스피치 유튜브 처방전 -->
     <!-- ===================================================================== -->
-    <main id="view-routine-history" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
-            <!-- [좌측 7컬럼] 데일리 워밍업 루틴 & 오늘의 5분 스피치 유튜브 처방전 -->
-            <div class="lg:col-span-7 space-y-6">
-                
-                <!-- 3분 워밍업 루틴 카드 -->
-                <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-brand-sky uppercase tracking-wider">DAILY WARM-UP ROUTINE</span>
-                            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">🧘 3분 기초 발성 & 조음 워밍업</h2>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span id="warmup-step-badge" class="text-xs font-bold bg-sky-50 text-brand-sky border border-sky-200 px-3 py-1 rounded-full">
-                                1단계 · 복식호흡
-                            </span>
-                        </div>
-                    </div>
+    <main id="view-home" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+        <!-- 핵심 행동 유도(CTA) 바로가기 배너 -->
+        <section class="bg-gradient-to-r from-brand-navy to-brand-blue rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">READY TO PRACTICE?</span>
+                <h3 class="text-base sm:text-lg font-extrabold mt-0.5">실전 대본으로 스피치 점검하기</h3>
+                <p class="text-xs text-sky-100/85 mt-0.5">프롬프터 속도와 발음을 AI가 즉시 분석합니다</p>
+            </div>
+            <button onclick="switchMainView('prompter')" class="shrink-0 px-5 py-3 rounded-xl bg-white hover:bg-sky-50 text-brand-navy font-extrabold text-xs sm:text-sm shadow-sm transition transform hover:-translate-y-0.5 text-center">
+                🎙️ 실전 프롬프터 시작 →
+            </button>
+        </section>
 
-                    <div class="bg-gradient-to-br from-slate-900 to-brand-navy rounded-2xl p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div class="space-y-1.5 text-center sm:text-left">
-                            <div id="warmup-title" class="text-base font-extrabold text-sky-300">1단계: 4초 들이마시고 6초 내쉬기</div>
-                            <p id="warmup-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                                어깨에 힘을 빼고 아랫배가 부풀어 오르도록 코로 4초간 깊게 숨을 들이마신 뒤, 입으로 가늘고 길게 6초간 내뱉으세요.
-                            </p>
-                        </div>
-                        <div class="flex flex-col items-center shrink-0 bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl px-5 py-3">
-                            <div id="warmup-timer-display" class="text-3xl font-extrabold font-mono tracking-wider text-white">01:00</div>
-                            <div class="flex items-center gap-2 mt-2">
-                                <button onclick="toggleWarmupTimer()" id="warmup-toggle-btn" class="px-3.5 py-1.5 rounded-lg bg-brand-sky hover:bg-sky-500 text-white font-bold text-xs transition">
-                                    ▶ 시작
-                                </button>
-                                <button onclick="nextWarmupStep()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition" title="다음 단계">
-                                    다음 ⏭
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+        <!-- 3분 워밍업 루틴 카드 -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                    <span class="text-[11px] font-extrabold text-brand-sky uppercase tracking-wider">DAILY WARM-UP ROUTINE</span>
+                    <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">🧘 3분 기초 발성 & 조음 워밍업</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="warmup-step-badge" class="text-xs font-bold bg-sky-50 text-brand-sky border border-sky-200 px-3 py-1 rounded-full">
+                        1단계 · 복식호흡
+                    </span>
+                </div>
+            </div>
 
-                <!-- 오늘의 5분 스피치 처방전 (유튜브 큐레이션) -->
-                <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-rose-600 uppercase tracking-wider">YOUTUBE CURATION</span>
-                            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">🎬 오늘의 5분 스피치 처방전</h2>
-                        </div>
-                        <button onclick="switchMainView('prompter-report')" class="text-xs font-extrabold text-brand-navy bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl transition">
-                            예시 영상 따라하기(쉐도잉) →
+            <!-- 3단계 시각적 진행 인디케이터 -->
+            <div class="grid grid-cols-3 gap-1.5 mb-3.5">
+                <div id="warmup-bar-0" class="h-1.5 rounded-full bg-brand-sky transition-all"></div>
+                <div id="warmup-bar-1" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+                <div id="warmup-bar-2" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 to-brand-navy rounded-2xl p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1.5 text-center sm:text-left">
+                    <div id="warmup-title" class="text-base font-extrabold text-sky-300">1단계: 4초 들이마시고 6초 내쉬기</div>
+                    <p id="warmup-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        어깨에 힘을 빼고 아랫배가 부풀어 오르도록 코로 4초간 깊게 숨을 들이마신 뒤, 입으로 가늘고 길게 6초간 내뱉으세요.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center shrink-0 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3">
+                    <div id="warmup-timer-display" class="text-3xl font-extrabold font-mono tracking-wider text-white">01:00</div>
+                    <div class="flex items-center gap-2 mt-2">
+                        <button onclick="toggleWarmupTimer()" id="warmup-toggle-btn" class="px-3.5 py-1.5 rounded-lg bg-brand-sky hover:bg-sky-500 text-white font-bold text-xs transition">
+                            ▶ 시작
+                        </button>
+                        <button onclick="nextWarmupStep()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition" title="다음 단계">
+                            다음 ⏭
                         </button>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <!-- 카테고리 필터 태그 -->
-                    <div id="yt-filter-group" class="flex items-center gap-1.5 flex-wrap">
-                        <button onclick="filterYoutube('all')" data-tag="all" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-brand-deep text-white transition">#전체</button>
-                        <button onclick="filterYoutube('발성/호흡')" data-tag="발성/호흡" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">#발성/호흡</button>
-                        <button onclick="filterYoutube('딕션/발음')" data-tag="딕션/발음" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">#딕션/발음</button>
-                        <button onclick="filterYoutube('속도조절')" data-tag="속도조절" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">#속도조절</button>
-                        <button onclick="filterYoutube('MC/발표')" data-tag="MC/발표" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">#MC/발표</button>
-                    </div>
-
-                    <!-- 유튜브 추천 카드 리스트 -->
-                    <div id="youtube-card-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- JS로 렌더링 -->
-                    </div>
-                </section>
+        <!-- 오늘의 5분 스피치 처방전 (유튜브 큐레이션) -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-extrabold text-rose-600 uppercase tracking-wider">YOUTUBE CURATION</span>
+                    <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">🎬 오늘의 5분 스피치 처방전</h2>
+                </div>
+                <button onclick="openShadowingQuickly()" class="text-xs font-extrabold text-brand-navy bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl transition">
+                    예시 영상 따라하기(쉐도잉) →
+                </button>
             </div>
 
-            <!-- [우측 5컬럼] 스피치 성장 추이 & 훈련 기록 / 북마크 보관함 -->
-            <div class="lg:col-span-5 space-y-6">
-                
-                <!-- 요약 통계 카드 -->
-                <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90">
-                    <h3 class="text-sm font-extrabold text-slate-900 mb-3.5">📈 나의 스피치 훈련 요약</h3>
-                    <div class="grid grid-cols-3 gap-2.5 text-center">
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
-                            <div class="text-[11px] font-bold text-slate-500">누적 연습</div>
-                            <div id="stat-total-count" class="text-xl font-extrabold text-brand-navy mt-0.5">12회</div>
-                        </div>
-                        <div class="bg-sky-50/70 rounded-xl p-3 border border-sky-100">
-                            <div class="text-[11px] font-bold text-brand-sky">평균 점수</div>
-                            <div id="stat-avg-score" class="text-xl font-extrabold text-brand-sky mt-0.5">88점</div>
-                        </div>
-                        <div class="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100">
-                            <div class="text-[11px] font-bold text-emerald-700">평균 속도</div>
-                            <div class="text-xl font-extrabold text-emerald-700 mt-0.5">328자</div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 최근 실전 연습 기록 (클릭 시 해당 회차 리포트 불러오기) -->
-                <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-extrabold text-slate-900">🗂️ 최근 실전 연습 기록</h3>
-                        <span class="text-[11px] text-slate-400">클릭 시 상세 리포트 열람</span>
-                    </div>
-                    <div id="history-list-container" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
-                        <!-- JS로 렌더링 -->
-                    </div>
-                </section>
-
-                <!-- 북마크한 유튜브 훈련 영상 -->
-                <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-extrabold text-slate-900">🔖 저장한 훈련 영상</h3>
-                        <span id="bookmark-count-badge" class="text-xs font-bold text-brand-sky bg-sky-50 px-2.5 py-0.5 rounded-full">1개</span>
-                    </div>
-                    <div id="bookmark-list-container" class="space-y-2">
-                        <!-- JS로 렌더링 -->
-                    </div>
-                </section>
+            <!-- 카테고리 필터 태그 -->
+            <div id="yt-filter-group" class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="filterYoutube('all')" data-tag="all" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-brand-deep text-white border border-brand-deep transition">#전체</button>
+                <button onclick="filterYoutube('발성/호흡')" data-tag="발성/호흡" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">#발성/호흡</button>
+                <button onclick="filterYoutube('딕션/발음')" data-tag="딕션/발음" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">#딕션/발음</button>
+                <button onclick="filterYoutube('속도조절')" data-tag="속도조절" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">#속도조절</button>
+                <button onclick="filterYoutube('MC/발표')" data-tag="MC/발표" class="yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">#MC/발표</button>
             </div>
+
+            <!-- 유튜브 추천 카드 리스트 -->
+            <div id="youtube-card-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- JS로 렌더링 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 2-2. [탭 2] 훈련기록: 누적 통계 · 최근 실전 연습 기록 · 저장 영상 보관함 -->
+    <!-- ===================================================================== -->
+    <main id="view-history" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+        <!-- 요약 통계 카드 (실시간 동적 집계) -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">📈 나의 스피치 훈련 요약</h2>
+                <button onclick="switchMainView('prompter')" class="text-xs font-extrabold text-white bg-brand-navy hover:bg-brand-blue px-3.5 py-2 rounded-xl transition">
+                    + 새 연습 시작하기
+                </button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+                    <div class="text-xs font-bold text-slate-500">누적 연습</div>
+                    <div id="stat-total-count" class="text-2xl font-extrabold text-brand-navy mt-1">12회</div>
+                </div>
+                <div class="bg-sky-50/70 rounded-xl p-4 border border-sky-100">
+                    <div class="text-xs font-bold text-brand-sky">평균 점수</div>
+                    <div id="stat-avg-score" class="text-2xl font-extrabold text-brand-sky mt-1">90점</div>
+                </div>
+                <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-100">
+                    <div class="text-xs font-bold text-emerald-700">평균 속도</div>
+                    <div id="stat-avg-cpm" class="text-2xl font-extrabold text-emerald-700 mt-1">326자</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- 최근 실전 연습 기록 -->
+            <section class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-extrabold text-slate-900">🗂️ 최근 실전 연습 기록</h3>
+                    <span class="text-xs text-slate-400">클릭 시 AI 분석 리포트로 이동</span>
+                </div>
+                <div id="history-list-container" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+                    <!-- JS로 렌더링 -->
+                </div>
+            </section>
+
+            <!-- 북마크한 유튜브 훈련 영상 -->
+            <section class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-extrabold text-slate-900">🔖 저장한 훈련 영상</h3>
+                    <span id="bookmark-count-badge" class="text-xs font-bold text-brand-sky bg-sky-50 px-2.5 py-0.5 rounded-full">1개</span>
+                </div>
+                <div id="bookmark-list-container" class="space-y-2.5">
+                    <!-- JS로 렌더링 -->
+                </div>
+            </section>
         </div>
     </main>
 
     <!-- ===================================================================== -->
-    <!-- 3. 두 번째 분할 화면: [좌] 실전프롬프터(쉐도잉 포함) / [우] AI분석리포트 -->
+    <!-- 2-3. [탭 3] 실전프롬프터: 대본 설정 · 예시 영상 쉐도잉 · 실시간 녹음 -->
     <!-- ===================================================================== -->
-    <main id="view-prompter-report" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <main id="view-prompter" class="hidden max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-5">
+        <!-- 1) 연습 설정 뷰 (시작 전) -->
+        <div id="prompter-setup-view" class="space-y-4">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-extrabold text-slate-800">📝 연습 대본 분량 & 샘플 선택</h3>
+                    <span id="script-length-badge" class="text-[11px] font-bold text-brand-sky bg-sky-50 px-2.5 py-0.5 rounded-full">중문 연습 (약 45초)</span>
+                </div>
 
-            <!-- [좌측 6컬럼] 실전 프롬프터 & 예시 영상 쉐도잉 워크스페이스 -->
-            <div class="lg:col-span-6 space-y-5">
+                <!-- 연습 방식 스위처 -->
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="setPracticeMode('standard')" id="mode-btn-standard" class="py-2.5 px-3 rounded-lg bg-white text-brand-deep font-extrabold text-xs sm:text-sm shadow-sm transition">
+                        📄 일반 대본 프롬프터
+                    </button>
+                    <button onclick="setPracticeMode('shadowing')" id="mode-btn-shadowing" class="py-2.5 px-3 rounded-lg text-slate-600 hover:text-brand-deep font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                        <span>🎬 예시 영상 쉐도잉</span>
+                        <span class="text-[10px] bg-brand-sky/20 text-brand-deep px-1.5 py-0.5 rounded-full font-extrabold">NEW</span>
+                    </button>
+                </div>
 
-                <!-- 1) 연습 설정 뷰 (시작 전) -->
-                <div id="prompter-setup-view" class="space-y-4">
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 space-y-3.5">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-sm font-extrabold text-slate-800">📝 연습 대본 분량 & 샘플 선택</h3>
-                            <span id="script-length-badge" class="text-[11px] font-bold text-brand-sky bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-100">중문 연습 (약 45초)</span>
-                        </div>
-
-                        <!-- 연습 방식 스위처: 일반 대본 연습 vs 예시 영상 쉐도잉(따라하기) -->
-                        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                            <button onclick="setPracticeMode('standard')" id="mode-btn-standard" class="py-2 px-3 rounded-lg bg-white text-brand-deep font-extrabold text-xs shadow-2xs transition">
-                                📄 일반 대본 프롬프터
-                            </button>
-                            <button onclick="setPracticeMode('shadowing')" id="mode-btn-shadowing" class="py-2 px-3 rounded-lg text-slate-600 hover:text-brand-deep font-bold text-xs transition flex items-center justify-center gap-1">
-                                <span>🎬 예시 영상 쉐도잉</span>
-                                <span class="text-[10px] bg-brand-sky/20 text-brand-deep px-1.5 py-0.2 rounded-full font-extrabold">NEW</span>
-                            </button>
-                        </div>
-
-                        <!-- 예시 영상 쉐도잉 전용 패널 (쉐도잉 모드 선택 시 노출) -->
-                        <div id="shadowing-setup-panel" class="hidden bg-gradient-to-br from-sky-50 to-indigo-50/70 rounded-xl p-3.5 border border-sky-200 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-brand-deep">🎯 따라할 예시 영상 선택</span>
-                                <span class="text-[10px] font-bold text-sky-700 bg-white px-2 py-0.5 rounded-full border border-sky-200">영상 시청 + 동시 녹음</span>
-                            </div>
-                            <div id="shadowing-preset-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                <!-- JS로 렌더링 -->
-                            </div>
-                            <div class="bg-white/90 rounded-lg p-2.5 border border-sky-100 text-[11px] text-slate-600 leading-relaxed">
-                                💡 <strong>쉐도잉 훈련 팁:</strong> 먼저 예시 영상의 <strong>억양 높낮이(인토네이션)</strong>와 <strong>끊어 읽기 호흡(/)</strong>을 들은 뒤, 똑같은 리듬으로 따라 말하며 녹음해 보세요!
-                            </div>
-                        </div>
-
-                        <!-- 단문 / 중문 / 장문 3단계 분량 세그먼트 선택 버튼 -->
-                        <div id="length-preset-group" class="grid grid-cols-3 gap-2">
-                            <button onclick="loadSampleScript('short')" id="len-btn-short" class="len-preset-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50/70 text-slate-700 font-bold text-xs transition flex flex-col items-center gap-0.5">
-                                <span>⚡ 단문 (드라마)</span>
-                                <span class="text-[10px] font-medium opacity-75">랜덤 명대사 · ~15초</span>
-                            </button>
-                            <button onclick="loadSampleScript('medium')" id="len-btn-medium" class="len-preset-btn py-2.5 px-3 rounded-xl border-2 border-brand-sky bg-sky-50 text-brand-deep font-extrabold text-xs transition flex flex-col items-center gap-0.5 shadow-2xs">
-                                <span>📄 중문</span>
-                                <span class="text-[10px] font-medium opacity-80">표준 발표 · ~45초</span>
-                            </button>
-                            <button onclick="loadSampleScript('long')" id="len-btn-long" class="len-preset-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50/70 text-slate-700 font-bold text-xs transition flex flex-col items-center gap-0.5">
-                                <span>📚 장문</span>
-                                <span class="text-[10px] font-medium opacity-75">심층 스피치 · ~1분 30초</span>
-                            </button>
-                        </div>
-
-                        <!-- 상황별 테마 보조 선택 + 랜덤 대본 뽑기 -->
-                        <div id="theme-action-bar" class="flex items-center justify-between gap-1.5 text-[11px] flex-wrap">
-                            <div id="theme-selector-group" class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-slate-400 font-semibold mr-1">주제 테마:</span>
-                                <button onclick="changeScriptTheme('presentation')" data-theme="presentation" class="theme-chip px-2.5 py-1 rounded-lg bg-brand-deep text-white font-bold transition">📊 발표/PT</button>
-                                <button onclick="changeScriptTheme('mc')" data-theme="mc" class="theme-chip px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition">🎤 행사 MC</button>
-                                <button onclick="changeScriptTheme('interview')" data-theme="interview" class="theme-chip px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition">💼 면접 답변</button>
-                            </div>
-                            <button onclick="rerollCurrentSample()" id="reroll-script-btn" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold transition flex items-center gap-1">
-                                <span id="reroll-btn-label">🎲 다른 대본 뽑기</span>
-                            </button>
-                        </div>
-
-                        <!-- 대본 텍스트 에디터 -->
-                        <div>
-                            <textarea id="script-input" rows="6" oninput="updateScriptStats()" class="w-full rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-brand-sky focus:ring-2 focus:ring-sky-100 p-3.5 text-sm leading-relaxed text-slate-800 outline-none transition" placeholder="연습할 발표 대본이나 스피치 원고를 입력해 주세요..."></textarea>
-                            <div class="flex items-center justify-between text-xs text-slate-500 mt-1.5 px-1">
-                                <span>공백 제외 <strong id="char-count" class="text-slate-800">0</strong>자</span>
-                                <span>권장 말 빠르기: <strong id="recommended-cpm" class="text-brand-sky">330</strong>자/분</span>
-                            </div>
-                        </div>
-
-                        <!-- 목표 발표 시간 & 현장 환경 시뮬레이션 -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold text-slate-700">⏱️ 목표 발표 시간</span>
-                                    <div class="flex items-center gap-1 text-xs font-bold">
-                                        <input type="number" id="target-min" min="0" max="30" value="0" onchange="updateScriptStats()" class="w-11 text-center rounded-md border border-slate-300 bg-white py-0.5">
-                                        <span>분</span>
-                                        <input type="number" id="target-sec" min="0" max="59" value="45" onchange="updateScriptStats()" class="w-11 text-center rounded-md border border-slate-300 bg-white py-0.5">
-                                        <span>초</span>
-                                    </div>
-                                </div>
-                                <input type="range" id="target-sec-slider" min="10" max="180" step="5" value="45" oninput="syncSliderToTime(this.value)" class="w-full accent-brand-sky cursor-pointer h-1.5 bg-slate-200 rounded-lg">
-                            </div>
-
-                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-2">
-                                <span class="text-xs font-extrabold text-slate-700 block">🎭 현장 환경 시뮬레이션</span>
-                                <div class="grid grid-cols-3 gap-1 text-[11px]">
-                                    <button onclick="setEnvironmentMode('quiet')" id="env-btn-quiet" class="py-1.5 px-1 rounded-lg bg-brand-deep text-white font-bold transition">🤫 연습실</button>
-                                    <button onclick="setEnvironmentMode('hall')" id="env-btn-hall" class="py-1.5 px-1 rounded-lg bg-white border border-slate-200 text-slate-600 font-semibold transition">🏛️ 강당소음</button>
-                                    <button onclick="setEnvironmentMode('interview')" id="env-btn-interview" class="py-1.5 px-1 rounded-lg bg-white border border-slate-200 text-slate-600 font-semibold transition">👀 면접시선</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button onclick="startPrompterSession()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-navy to-brand-sky hover:opacity-95 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
-                            <span>🎙️ 프롬프터 & 실전 녹음 시작하기</span>
-                        </button>
+                <!-- 예시 영상 쉐도잉 전용 패널 -->
+                <div id="shadowing-setup-panel" class="hidden bg-gradient-to-br from-sky-50 to-indigo-50/70 rounded-xl p-4 border border-sky-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-brand-deep">🎯 따라할 예시 영상 선택</span>
+                        <span class="text-[10px] font-bold text-sky-700 bg-white px-2 py-0.5 rounded-full border border-sky-200">영상 시청 + 동시 녹음</span>
+                    </div>
+                    <div id="shadowing-preset-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <!-- JS로 렌더링 -->
+                    </div>
+                    <div class="bg-white/90 rounded-lg p-2.5 border border-sky-100 text-[11px] text-slate-600 leading-relaxed">
+                        💡 <strong>쉐도잉 훈련 팁:</strong> 먼저 예시 영상의 <strong>억양 높낮이(인토네이션)</strong>와 <strong>끊어 읽기 호흡(/)</strong>을 들은 뒤, 똑같은 리듬으로 따라 말하며 녹음해 보세요!
                     </div>
                 </div>
 
-                <!-- 2) 실시간 프롬프터 진행 뷰 (시작 후) -->
-                <div id="prompter-live-view" class="hidden space-y-3">
-                    <!-- 상단 상태 바 -->
-                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <span id="rec-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
-                            <span class="font-mono font-extrabold text-base text-slate-900" id="live-elapsed-time">00:00</span>
-                            <span class="text-xs text-slate-400">/ 목표 <strong id="live-target-time" class="text-slate-700">00:45</strong></span>
+                <!-- 단문 / 중문 / 장문 3단계 분량 세그먼트 선택 버튼 -->
+                <div id="length-preset-group" class="grid grid-cols-3 gap-2">
+                    <button onclick="loadSampleScript('short')" id="len-btn-short" class="len-preset-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50/70 text-slate-700 font-bold text-xs transition flex flex-col items-center gap-0.5">
+                        <span>⚡ 단문 (드라마)</span>
+                        <span class="text-[10px] font-medium opacity-75">랜덤 명대사 · ~15초</span>
+                    </button>
+                    <button onclick="loadSampleScript('medium')" id="len-btn-medium" class="len-preset-btn py-2.5 px-3 rounded-xl border-2 border-brand-sky bg-sky-50 text-brand-deep font-extrabold text-xs transition flex flex-col items-center gap-0.5 shadow-sm">
+                        <span>📄 중문</span>
+                        <span class="text-[10px] font-medium opacity-80">표준 발표 · ~45초</span>
+                    </button>
+                    <button onclick="loadSampleScript('long')" id="len-btn-long" class="len-preset-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50/70 text-slate-700 font-bold text-xs transition flex flex-col items-center gap-0.5">
+                        <span>📚 장문</span>
+                        <span class="text-[10px] font-medium opacity-75">심층 스피치 · ~1분 30초</span>
+                    </button>
+                </div>
+
+                <!-- 상황별 테마 보조 선택 + 랜덤 대본 뽑기 -->
+                <div id="theme-action-bar" class="flex items-center justify-between gap-1.5 text-[11px] flex-wrap">
+                    <div id="theme-selector-group" class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-slate-400 font-semibold mr-1">주제 테마:</span>
+                        <button onclick="changeScriptTheme('presentation')" data-theme="presentation" class="theme-chip px-2.5 py-1 rounded-lg bg-brand-deep text-white font-bold transition">📊 발표/PT</button>
+                        <button onclick="changeScriptTheme('mc')" data-theme="mc" class="theme-chip px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition">🎤 행사 MC</button>
+                        <button onclick="changeScriptTheme('interview')" data-theme="interview" class="theme-chip px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition">💼 면접 답변</button>
+                    </div>
+                    <button onclick="rerollCurrentSample()" id="reroll-script-btn" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold transition flex items-center gap-1">
+                        <span id="reroll-btn-label">🎲 다른 대본 뽑기</span>
+                    </button>
+                </div>
+
+                <!-- 대본 텍스트 에디터 + AI 음성 미리듣기(TTS) -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5 px-0.5">
+                        <span class="text-[11px] font-bold text-slate-500">대본 직접 수정 및 끊어 읽기(/) 표시 가능</span>
+                        <button onclick="toggleTtsPreview()" id="tts-preview-btn" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-brand-navy border border-sky-200 text-[11px] font-extrabold transition flex items-center gap-1">
+                            <span>🔊 표준 속도 미리듣기</span>
+                        </button>
+                    </div>
+                    <textarea id="script-input" rows="7" oninput="updateScriptStats()" class="w-full rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-brand-sky focus:ring-2 focus:ring-sky-100 p-4 text-sm leading-relaxed text-slate-800 outline-none transition" placeholder="연습할 발표 대본이나 스피치 원고를 입력해 주세요..."></textarea>
+                    <div class="flex items-center justify-between text-xs text-slate-500 mt-1.5 px-1">
+                        <span>공백 제외 <strong id="char-count" class="text-slate-800">0</strong>자</span>
+                        <span>목표 기준 말 빠르기: <strong id="recommended-cpm" class="text-brand-sky">330</strong>자/분 <span id="pace-status-badge" class="ml-1 text-[10px] font-bold text-emerald-600">(적정 속도)</span></span>
+                    </div>
+                </div>
+
+                <!-- 목표 발표 시간 & 현장 환경 시뮬레이션 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-700">⏱️ 목표 발표 시간</span>
+                            <div class="flex items-center gap-1 text-xs font-bold">
+                                <input type="number" id="target-min" min="0" max="30" value="0" onchange="updateScriptStats()" class="w-11 text-center rounded-md border border-slate-300 bg-white py-0.5">
+                                <span>분</span>
+                                <input type="number" id="target-sec" min="0" max="59" value="45" onchange="updateScriptStats()" class="w-11 text-center rounded-md border border-slate-300 bg-white py-0.5">
+                                <span>초</span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="adjustFontSize(-2)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">가-</button>
-                            <button onclick="adjustFontSize(2)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">가+</button>
-                            <button onclick="toggleMemoryMode()" id="memory-mode-btn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🙈 암기모드</button>
-                            <button onclick="exitPrompterSession()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-bold">취소</button>
-                        </div>
+                        <input type="range" id="target-sec-slider" min="10" max="180" step="5" value="45" oninput="syncSliderToTime(this.value)" class="w-full accent-brand-sky cursor-pointer h-1.5 bg-slate-200 rounded-lg">
                     </div>
 
-                    <!-- 프롬프터 텍스트 디스플레이 창 -->
-                    <div class="bg-slate-900 rounded-2xl p-5 min-h-[370px] relative overflow-hidden shadow-inner border-2 border-brand-deep flex flex-col">
-                        <!-- 3-2-1 카운트다운 오버레이 -->
-                        <div id="countdown-overlay" class="hidden absolute inset-0 z-20 bg-slate-950/90 backdrop-blur-xs flex flex-col items-center justify-center text-white">
-                            <span class="text-xs font-bold text-sky-300 tracking-widest uppercase mb-2">TAKE A DEEP BREATH</span>
-                            <div id="countdown-number" class="text-6xl font-extrabold text-white animate-bounce">3</div>
-                            <p class="text-xs text-slate-300 mt-3">심호흡 한 번! 카운트다운 후 바로 시작합니다</p>
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-700">🎭 현장 환경 시뮬레이션</span>
+                            <span class="text-[10px] text-slate-400" title="강당소음은 백색소음 재생, 면접시선은 압박 배너 및 웹캠 미러링을 지원합니다">안내 ⓘ</span>
                         </div>
-
-                        <!-- 쉐도잉 모드 상단 예시 영상 미니 플레이어 -->
-                        <div id="live-shadowing-player-box" class="hidden mb-3 rounded-xl overflow-hidden border border-sky-400/40 bg-black shrink-0 relative z-10">
-                            <div class="bg-slate-800/95 px-3 py-1.5 flex items-center justify-between text-[11px]">
-                                <span id="live-shadowing-title" class="font-bold text-sky-300 truncate">🎬 예시 영상 쉐도잉 가이드</span>
-                                <span class="text-slate-300 shrink-0 ml-2">영상 톤을 들으며 따라 읽으세요</span>
-                            </div>
-                            <div class="aspect-video max-h-[160px] w-full bg-black">
-                                <iframe id="live-shadowing-iframe" class="w-full h-full border-0" src="" title="예시 영상 쉐도잉 플레이어" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-
-                        <!-- 면접관 시선 압박감 배너 (면접 모드 시 노출) -->
-                        <div id="interview-gaze-bar" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-slate-800/95 border border-sky-400/40 px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
-                            <span class="text-sm">👀</span>
-                            <span id="interview-gaze-text" class="text-[11px] font-bold text-sky-200">면접관 3명이 시선을 집중하고 있습니다</span>
-                        </div>
-
-                        <!-- 중앙 시선 가이드 라인 -->
-                        <div id="prompter-guide-line" class="pointer-events-none absolute top-1/3 left-0 right-0 h-14 bg-brand-sky/10 border-y border-brand-sky/30 flex items-center px-2.5">
-                            <span class="text-brand-sky text-xs font-bold">▶</span>
-                        </div>
-
-                        <div id="prompter-scroll-box" class="flex-1 h-full overflow-y-auto pr-1 space-y-4 scroll-smooth" style="padding-top: 75px; padding-bottom: 160px;">
-                            <p id="prompter-text-display" class="text-white font-semibold leading-[1.9] tracking-wide transition-all" style="font-size: 20px;">
-                                <!-- 대본 렌더링 -->
-                            </p>
-                        </div>
-
-                        <!-- 하단 실시간 음파 & 목표 속도 바 -->
-                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-3 shrink-0">
-                            <div class="flex items-center gap-1 h-5" id="live-waveform">
-                                <span class="w-1 h-3 bg-sky-400 rounded-full wave-bar" style="animation-delay: 0.0s"></span>
-                                <span class="w-1 h-5 bg-sky-300 rounded-full wave-bar" style="animation-delay: 0.2s"></span>
-                                <span class="w-1 h-2.5 bg-sky-500 rounded-full wave-bar" style="animation-delay: 0.4s"></span>
-                                <span class="w-1 h-4 bg-sky-400 rounded-full wave-bar" style="animation-delay: 0.1s"></span>
-                                <span class="w-1 h-3.5 bg-sky-300 rounded-full wave-bar" style="animation-delay: 0.3s"></span>
-                            </div>
-                            <span class="text-[11px] text-slate-400">목표 페이스: <strong id="live-target-cpm" class="text-sky-300">330</strong>자/분</span>
-                            <button onclick="togglePrompterPause()" id="pause-scroll-btn" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
-                                ⏸ 일시정지
-                            </button>
+                        <div class="grid grid-cols-3 gap-1 text-[11px]">
+                            <button onclick="setEnvironmentMode('quiet')" id="env-btn-quiet" class="py-1.5 px-1 rounded-lg bg-brand-deep text-white font-bold transition">🤫 연습실</button>
+                            <button onclick="setEnvironmentMode('hall')" id="env-btn-hall" class="py-1.5 px-1 rounded-lg bg-white border border-slate-200 text-slate-600 font-semibold transition">🏛️ 강당소음</button>
+                            <button onclick="setEnvironmentMode('interview')" id="env-btn-interview" class="py-1.5 px-1 rounded-lg bg-white border border-slate-200 text-slate-600 font-semibold transition">👀 면접시선</button>
                         </div>
                     </div>
+                </div>
 
-                    <button onclick="finishPracticeAndAnalyze()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
-                        ✅ 연습 완료 및 AI 스피치 분석하기
+                <button onclick="startPrompterSession()" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-navy to-brand-sky hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+                    <span>🎙️ 프롬프터 & 실전 녹음 시작하기</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2) 실시간 프롬프터 진행 뷰 (시작 후) -->
+        <div id="prompter-live-view" class="hidden space-y-3">
+            <!-- 상단 상태 바 -->
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span id="rec-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                    <span class="font-mono font-extrabold text-base text-slate-900" id="live-elapsed-time">00:00</span>
+                    <span class="text-xs text-slate-400">/ 목표 <strong id="live-target-time" class="text-slate-700">00:45</strong></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="adjustFontSize(-2)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">가-</button>
+                    <button onclick="adjustFontSize(2)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">가+</button>
+                    <button onclick="toggleMemoryMode()" id="memory-mode-btn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🙈 암기모드</button>
+                    <button onclick="exitPrompterSession()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-bold">취소</button>
+                </div>
+            </div>
+
+            <!-- 프롬프터 텍스트 디스플레이 창 -->
+            <div class="bg-slate-900 rounded-2xl p-5 min-h-[420px] relative overflow-hidden shadow-inner border-2 border-brand-deep flex flex-col">
+                <!-- 3-2-1 카운트다운 오버레이 -->
+                <div id="countdown-overlay" class="hidden absolute inset-0 z-20 bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center text-white">
+                    <span class="text-xs font-bold text-sky-300 tracking-widest uppercase mb-2">TAKE A DEEP BREATH</span>
+                    <div id="countdown-number" class="text-6xl font-extrabold text-white animate-bounce">3</div>
+                    <p class="text-xs text-slate-300 mt-3">심호흡 한 번! 카운트다운 후 바로 시작합니다</p>
+                </div>
+
+                <!-- 쉐도잉 모드 상단 예시 영상 미니 플레이어 -->
+                <div id="live-shadowing-player-box" class="hidden mb-3 rounded-xl overflow-hidden border border-sky-400/40 bg-black shrink-0 relative z-10">
+                    <div class="bg-slate-800/95 px-3 py-1.5 flex items-center justify-between text-[11px]">
+                        <span id="live-shadowing-title" class="font-bold text-sky-300 truncate">🎬 예시 영상 쉐도잉 가이드</span>
+                        <span class="text-slate-300 shrink-0 ml-2">영상 톤을 들으며 따라 읽으세요</span>
+                    </div>
+                    <div class="aspect-video max-h-[180px] w-full bg-black">
+                        <iframe id="live-shadowing-iframe" class="w-full h-full border-0" src="" title="예시 영상 쉐도잉 플레이어" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- 면접관 시선 압박감 배너 + 미니 웹캠 미러링 (면접 모드 시 노출) -->
+                <div id="interview-gaze-bar" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-slate-800/95 border border-sky-400/40 px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg max-w-[90%]">
+                    <span class="text-sm shrink-0">👀</span>
+                    <span id="interview-gaze-text" class="text-[11px] font-bold text-sky-200 truncate">면접관 3명이 시선을 집중하고 있습니다</span>
+                </div>
+
+                <div id="interview-webcam-pip" class="hidden absolute bottom-14 right-4 z-10 w-24 h-24 rounded-2xl overflow-hidden border-2 border-sky-400/70 bg-slate-800 shadow-lg">
+                    <video id="interview-webcam-video" autoplay playsinline muted class="w-full h-full object-cover" style="transform: scaleX(-1);"></video>
+                    <span class="absolute bottom-1 left-1.5 text-[9px] font-bold bg-black/60 text-sky-200 px-1.5 rounded">시선 체크</span>
+                </div>
+
+                <!-- 중앙 시선 가이드 라인 -->
+                <div id="prompter-guide-line" class="pointer-events-none absolute top-1/3 left-0 right-0 h-14 bg-brand-sky/10 border-y border-brand-sky/30 flex items-center px-2.5">
+                    <span class="text-brand-sky text-xs font-bold">▶</span>
+                </div>
+
+                <div id="prompter-scroll-box" class="flex-1 h-full overflow-y-auto pr-1 space-y-4 scroll-smooth" style="padding-top: 75px; padding-bottom: 160px;">
+                    <p id="prompter-text-display" class="text-white font-semibold leading-[1.9] tracking-wide transition-all" style="font-size: 20px;">
+                        <!-- 대본 렌더링 -->
+                    </p>
+                </div>
+
+                <!-- 하단 실시간 음파 & 목표 속도 바 -->
+                <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-1 h-5" id="live-waveform">
+                        <span class="w-1 h-3 bg-sky-400 rounded-full wave-bar" style="animation-delay: 0.0s"></span>
+                        <span class="w-1 h-5 bg-sky-300 rounded-full wave-bar" style="animation-delay: 0.2s"></span>
+                        <span class="w-1 h-2.5 bg-sky-500 rounded-full wave-bar" style="animation-delay: 0.4s"></span>
+                        <span class="w-1 h-4 bg-sky-400 rounded-full wave-bar" style="animation-delay: 0.1s"></span>
+                        <span class="w-1 h-3.5 bg-sky-300 rounded-full wave-bar" style="animation-delay: 0.3s"></span>
+                    </div>
+                    <span class="text-[11px] text-slate-400">목표 페이스: <strong id="live-target-cpm" class="text-sky-300">330</strong>자/분</span>
+                    <button onclick="togglePrompterPause()" id="pause-scroll-btn" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                        ⏸ 일시정지
                     </button>
                 </div>
             </div>
 
-            <!-- [우측 6컬럼] AI 스피치 분석 리포트 -->
-            <div class="lg:col-span-6 space-y-4">
-                <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-5">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <span id="report-badge" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                                LATEST AI REPORT
-                            </span>
-                            <h2 id="report-title" class="text-lg font-extrabold text-slate-900 mt-1.5">실전 스피치 분석 리포트</h2>
-                        </div>
-                        <div class="text-right">
-                            <div class="text-[11px] font-bold text-slate-400">종합 스피치 점수</div>
-                            <div id="report-score" class="text-3xl font-extrabold text-brand-navy">91<span class="text-sm font-bold text-slate-400 ml-0.5">점</span></div>
-                        </div>
-                    </div>
+            <button onclick="finishPracticeAndAnalyze()" class="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md transition">
+                ✅ 연습 완료 및 AI 스피치 분석하기
+            </button>
+        </div>
+    </main>
 
-                    <!-- 녹음된 내 목소리 다시 듣기 오디오 플레이어 -->
-                    <div id="audio-playback-box" class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-2.5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                            <div class="flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-lg bg-brand-deep text-white flex items-center justify-center text-xs shrink-0">🎧</span>
-                                <div>
-                                    <div class="text-xs font-extrabold text-slate-800">녹음된 내 목소리 다시 듣기</div>
-                                    <div id="audio-playback-status" class="text-[10px] text-slate-500">실전 연습을 완료하면 실제 녹음 음성이 여기에 생성됩니다</div>
-                                </div>
-                            </div>
-                            <audio id="recorded-audio-player" controls class="hidden h-8 w-full sm:w-56"></audio>
-                        </div>
-                        <!-- 쉐도잉 연습 완료 시 예시 영상과 비교 듣기 배너 -->
-                        <div id="shadowing-compare-bar" class="hidden pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-bold text-brand-navy">🎬 방금 따라한 예시 영상과 내 발음·억양을 비교해 보세요!</span>
-                            <button onclick="openShadowingReferenceModal()" class="shrink-0 text-[11px] font-extrabold bg-brand-sky/20 hover:bg-brand-sky/30 text-brand-deep px-2.5 py-1 rounded-lg transition">
-                                예시 영상 다시 보기 ↗
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 3대 핵심 지표 그리드 -->
-                    <div class="grid grid-cols-3 gap-2.5">
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
-                            <div class="text-[11px] font-bold text-slate-500">소요 시간 (오차)</div>
-                            <div id="report-time-val" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">00:44 (-1초)</div>
-                            <div id="report-time-tag" class="text-[10px] font-bold text-emerald-600 mt-0.5">목표 시간 적중</div>
-                        </div>
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
-                            <div class="text-[11px] font-bold text-slate-500">평균 말 속도</div>
-                            <div id="report-cpm-val" class="text-sm sm:text-base font-extrabold text-brand-sky mt-1">334자/분</div>
-                            <div id="report-cpm-tag" class="text-[10px] font-bold text-brand-sky mt-0.5">안정적 페이스</div>
-                        </div>
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
-                            <div class="text-[11px] font-bold text-slate-500">습관어 / 발음</div>
-                            <div id="report-filler-val" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">1회 / 96%</div>
-                            <div class="text-[10px] font-bold text-emerald-600 mt-0.5">명료한 딕션</div>
-                        </div>
-                    </div>
-
-                    <!-- 문장별 AI 속도·호흡 하이라이트 점검 -->
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-xs font-extrabold text-slate-800">🔍 문장별 속도 & 호흡 피드백</h3>
-                            <span class="text-[10px] text-slate-400">색상 배지로 구간별 완급 확인</span>
-                        </div>
-                        <div id="report-sentence-feedback" class="space-y-2 max-h-[210px] overflow-y-auto pr-1">
-                            <!-- JS로 렌더링 -->
-                        </div>
-                    </div>
-
-                    <!-- 구간별 셀프 메모 -->
-                    <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200/80 space-y-2">
-                        <div class="text-xs font-extrabold text-amber-900">✍️ 셀프 피드백 메모 남기기</div>
-                        <div class="flex gap-2">
-                            <input type="text" id="self-memo-input" placeholder="예: 두 번째 문장에서 호흡 한 번 더 쉬어가기" class="flex-1 text-xs rounded-lg border border-amber-200 bg-white px-3 py-2 outline-none focus:border-amber-400">
-                            <button onclick="addSelfMemo()" class="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">저장</button>
-                        </div>
-                        <ul id="self-memo-list" class="text-xs text-amber-950 space-y-1 pl-1">
-                            <li>• 첫 문장 시작 시 미소 띤 밝은 톤 유지하기</li>
-                        </ul>
-                    </div>
-
-                    <!-- AI 약점 보완 맞춤형 유튜브 처방 -->
-                    <div id="report-prescription-card" class="bg-gradient-to-r from-sky-50 to-blue-50 rounded-xl p-3.5 border border-sky-200 flex items-center justify-between gap-3">
-                        <div>
-                            <span class="text-[10px] font-extrabold text-brand-sky uppercase">AI 맞춤 보완 처방</span>
-                            <div id="prescription-title" class="text-xs font-extrabold text-slate-900 mt-0.5">말의 속도를 조절하는 꿀팁! 5분이면 해결!</div>
-                            <div id="prescription-reason" class="text-[11px] text-slate-600 mt-0.5">중반부 문장 호흡을 조금 더 여유 있게 가져가 보세요.</div>
-                        </div>
-                        <button onclick="openPrescriptionVideo()" class="px-3 py-2 rounded-xl bg-brand-navy hover:bg-brand-blue text-white text-xs font-bold shrink-0 transition">
-                            영상 보기 ▶
+    <!-- ===================================================================== -->
+    <!-- 2-4. [탭 4] AI분석리포트: 상세 피드백 · 녹음 재생 · 셀프 회고 메모 -->
+    <!-- ===================================================================== -->
+    <main id="view-report" class="hidden max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-4">
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="report-badge" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                            LATEST AI REPORT
+                        </span>
+                        <button onclick="switchMainView('prompter')" class="text-[11px] font-bold text-brand-sky hover:underline">
+                            ← 프롬프터로 돌아가 다시 연습
                         </button>
                     </div>
-                </section>
+                    <h2 id="report-title" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">실전 스피치 분석 리포트</h2>
+                </div>
+                <div class="text-right">
+                    <div class="text-[11px] font-bold text-slate-400">종합 스피치 점수</div>
+                    <div id="report-score" class="text-3xl font-extrabold text-brand-navy">91<span class="text-sm font-bold text-slate-400 ml-0.5">점</span></div>
+                </div>
             </div>
-        </div>
+
+            <!-- 녹음된 내 목소리 다시 듣기 오디오 플레이어 -->
+            <div id="audio-playback-box" class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-2.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-brand-deep text-white flex items-center justify-center text-xs shrink-0">🎧</span>
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-800">녹음된 내 목소리 다시 듣기</div>
+                            <div id="audio-playback-status" class="text-[11px] text-slate-500">실전 연습을 완료하면 실제 녹음 음성이 여기에 생성됩니다</div>
+                        </div>
+                    </div>
+                    <audio id="recorded-audio-player" controls class="hidden h-8 w-full sm:w-60"></audio>
+                </div>
+                <!-- 쉐도잉 연습 완료 시 예시 영상과 비교 듣기 배너 -->
+                <div id="shadowing-compare-bar" class="hidden pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-brand-navy">🎬 방금 따라한 예시 영상과 내 발음·억양을 비교해 보세요!</span>
+                    <button onclick="openShadowingReferenceModal()" class="shrink-0 text-[11px] font-extrabold bg-brand-sky/20 hover:bg-brand-sky/30 text-brand-deep px-2.5 py-1 rounded-lg transition">
+                        예시 영상 다시 보기 ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3대 핵심 지표 그리드 -->
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+                    <div class="text-[11px] font-bold text-slate-500">소요 시간 (오차)</div>
+                    <div id="report-time-val" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">00:44 (-1초)</div>
+                    <div id="report-time-tag" class="text-[10px] font-bold text-emerald-600 mt-0.5">목표 시간 적중</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+                    <div class="text-[11px] font-bold text-slate-500">평균 말 속도</div>
+                    <div id="report-cpm-val" class="text-sm sm:text-base font-extrabold text-brand-sky mt-1">331자/분</div>
+                    <div id="report-cpm-tag" class="text-[10px] font-bold text-brand-sky mt-0.5">안정적 페이스</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+                    <div class="text-[11px] font-bold text-slate-500">습관어 / 발음</div>
+                    <div id="report-filler-val" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">1회 / 96%</div>
+                    <div id="report-filler-tag" class="text-[10px] font-bold text-emerald-600 mt-0.5">명료한 딕션</div>
+                </div>
+            </div>
+
+            <!-- 문장별 AI 속도·호흡 하이라이트 점검 -->
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">🔍 문장별 속도 & 호흡 피드백</h3>
+                    <span class="text-[10px] text-slate-400">문장 클릭 시 집중 하이라이트</span>
+                </div>
+                <div id="report-sentence-feedback" class="space-y-2 max-h-[260px] overflow-y-auto pr-1">
+                    <!-- JS로 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 구간별 셀프 메모 -->
+            <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200/80 space-y-2">
+                <div class="text-xs font-extrabold text-amber-900">✍️ 발표 회고 셀프 메모 남기기</div>
+                <div class="flex gap-2">
+                    <input type="text" id="self-memo-input" onkeydown="if(event.key==='Enter') addSelfMemo()" placeholder="예: 두 번째 문장에서 호흡 한 번 더 쉬어가기" class="flex-1 text-xs rounded-lg border border-amber-200 bg-white px-3 py-2 outline-none focus:border-amber-400">
+                    <button onclick="addSelfMemo()" class="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">저장</button>
+                </div>
+                <ul id="self-memo-list" class="text-xs text-amber-950 space-y-1 pl-1">
+                    <!-- JS로 렌더링 -->
+                </ul>
+            </div>
+
+            <!-- AI 약점 보완 맞춤형 유튜브 처방 -->
+            <div id="report-prescription-card" class="bg-gradient-to-r from-sky-50 to-blue-50 rounded-xl p-4 border border-sky-200 flex items-center justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-extrabold text-brand-sky uppercase">AI 맞춤 보완 처방</span>
+                    <div id="prescription-title" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">말의 속도를 조절하는 꿀팁! 5분이면 해결!</div>
+                    <div id="prescription-reason" class="text-[11px] text-slate-600 mt-0.5">중반부 문장 호흡을 조금 더 여유 있게 가져가 보세요.</div>
+                </div>
+                <button onclick="openPrescriptionVideo()" class="px-3.5 py-2 rounded-xl bg-brand-navy hover:bg-brand-blue text-white text-xs font-bold shrink-0 transition">
+                    영상 보기 ▶
+                </button>
+            </div>
+        </section>
     </main>
 
     <!-- ===================================================================== -->
     <!-- 4. 유튜브 인앱 시청 & 훈련 체크리스트 모달 -->
     <!-- ===================================================================== -->
-    <div id="yt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeIn">
+    <div id="yt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
             <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2 min-w-0">
                     <span id="modal-yt-tag" class="text-[11px] font-extrabold bg-brand-sky px-2.5 py-0.5 rounded-full shrink-0">#딕션/발음</span>
@@ -719,7 +748,7 @@
             }
         ];
 
-        // 2. 예시 영상 쉐도잉(따라하기) 전용 프리셋
+        // 2. 예시 영상 쉐도잉(따라하기) 전용 프리셋 (추천 시간과 글자 수 속도 정합성 일치)
         const SHADOWING_EXAMPLES = [
             {
                 id: 'sh-1',
@@ -727,16 +756,16 @@
                 title: '표준 뉴스 오프닝 & 정확한 받침 발음',
                 speaker: '아나운서 딕션 가이드',
                 embedId: 'zGCBTwyN3EM',
-                recommendedSec: 30,
+                recommendedSec: 20,
                 script: "안녕하십니까. / 오늘의 주요 뉴스입니다. / 올겨울 들어 가장 강한 한파가 찾아오면서 / 전국 대부분 지역에 한파특보가 발효됐습니다. / 출근길 보온에 각별히 유의하시기 바랍니다."
             },
             {
                 id: 'sh-2',
                 tag: '차분한 전달력',
-                title: '청중을 집중시키는 330자/분 속도 조절',
+                title: '청중을 집중시키는 320자/분 속도 조절',
                 speaker: '보이스 & 스피치 코치',
                 embedId: 'qHaL2jExFdQ',
-                recommendedSec: 35,
+                recommendedSec: 20,
                 script: "말을 잘하는 사람들의 공통점은 / 결코 말을 서두르지 않는다는 것입니다. / 중요한 단어를 말하기 직전 / 단 0.5초만 멈춰보세요. / 청중의 시선이 여러분에게 집중됩니다."
             },
             {
@@ -745,12 +774,12 @@
                 title: '분위기를 여는 프로 MC 오프닝 인사',
                 speaker: '행사 진행 MC 마스터',
                 embedId: 'PoUXkZ1wdz4',
-                recommendedSec: 30,
+                recommendedSec: 20,
                 script: "내빈 여러분, 반갑습니다! / 오늘 이 자리에 함께해 주신 모든 분들께 / 진심으로 감사의 말씀을 드립니다. / 여러분의 뜨거운 박수와 함께 / 지금 바로 첫 번째 순서를 시작하겠습니다!"
             }
         ];
 
-        // 3. 단문(드라마 명대사 랜덤) · 중문 · 장문 대본 데이터
+        // 3. 단문(드라마 명대사 랜덤) · 중문(45초 기준 ~240자) · 장문(90초 기준 ~480자) 대본 데이터
         const SAMPLE_SCRIPTS = {
             shortDrama: [
                 {
@@ -784,19 +813,19 @@
             ],
             medium: {
                 presentation: [
-                    "안녕하십니까. 오늘 '데이터 기반 고객 경험 혁신' 발표를 맡은 기획팀 김민준입니다. 우리는 지난 6개월간 사용자 행동 데이터를 정밀 분석하여 이탈률이 가장 높은 세 가지 지점을 발견했습니다. 지금부터 그 핵심 원인과 실질적인 개선 전략을 차례대로 말씀드리겠습니다.",
-                    "반갑습니다. 2026년 하반기 신규 서비스 런칭 전략을 발표할 마케팅팀 이서연입니다. 빠르게 변화하는 시장 환경 속에서 고객이 진정으로 원하는 가치는 복잡한 기능이 아닌 직관적인 경험입니다. 오늘 발표에서는 우리 서비스만의 차별화 포인트를 세 가지로 요약해 설명하겠습니다.",
-                    "안녕하십니까. 스마트 물류 자동화 시스템 도입 성과를 보고드릴 운영혁신팀 박지훈입니다. 이번 프로젝트는 단순한 비용 절감을 넘어 현장 작업자의 안전과 배송 정확도를 동시에 높이는 데 초점을 맞췄습니다. 구체적인 수치 변화를 함께 확인해 보시겠습니다."
+                    "안녕하십니까. 오늘 '데이터 기반 고객 경험 혁신' 발표를 맡은 기획팀 김민준입니다. 우리는 지난 6개월간 사용자 행동 데이터를 정밀 분석하여 이탈률이 가장 높은 세 가지 지점을 발견했습니다. 첫째는 초기 가입 절차의 복잡성이고, 둘째는 맞춤형 추천의 부족, 셋째는 피드백 지연입니다. 지금부터 그 핵심 원인과 실질적인 개선 전략을 차례대로 말씀드리겠습니다.",
+                    "반갑습니다. 2026년 하반기 신규 서비스 런칭 전략을 발표할 마케팅팀 이서연입니다. 빠르게 변화하는 시장 환경 속에서 고객이 진정으로 원하는 가치는 복잡한 기능이 아닌 직관적인 경험입니다. 우리는 사전 사용자 테스트를 통해 핵심 동선을 절반으로 줄였고, 재방문율을 두 배 이상 끌어올렸습니다. 오늘 발표에서는 우리 서비스만의 차별화 포인트를 세 가지로 요약해 설명하겠습니다.",
+                    "안녕하십니까. 스마트 물류 자동화 시스템 도입 성과를 보고드릴 운영혁신팀 박지훈입니다. 이번 프로젝트는 단순한 비용 절감을 넘어 현장 작업자의 안전과 배송 정확도를 동시에 높이는 데 초점을 맞췄습니다. 지난 분기 시범 운영 결과 오분류율은 80% 감소했고, 평균 출고 시간은 35분 단축되었습니다. 구체적인 수치 변화를 함께 확인해 보시겠습니다."
                 ],
                 mc: [
-                    "내빈 여러분, 반갑습니다! 오늘 제12회 미래 혁신 포럼의 진행을 맡은 아나운서 정수빈입니다. 바쁘신 일정 속에서도 이 자리를 빛내주신 모든 분들께 진심으로 감사드립니다. 그럼 지금부터 뜨거운 박수와 함께 첫 번째 세션을 시작하겠습니다!",
-                    "여러분 안녕하십니까! 깊어가는 가을밤, 예술과 낭만이 함께하는 정기 음악회에 오신 여러분을 진심으로 환영합니다. 오늘 무대를 가득 채울 아름다운 선율이 여러분의 일상에 따뜻한 위로가 되길 바랍니다. 첫 번째 연주자를 큰 박수로 맞이해 주십시오!",
-                    "참석자 여러분, 안녕하세요! 스타트업 데모데이 2부 순서를 이어갈 사회자 최현우입니다. 1부에서 열정 가득한 5개 팀의 발표를 만나보았는데요, 2부에서는 더욱 혁신적인 아이디어를 가진 팀들이 기다리고 있습니다. 곧바로 시작해 보겠습니다!"
+                    "내빈 여러분, 반갑습니다! 오늘 제12회 미래 혁신 포럼의 진행을 맡은 아나운서 정수빈입니다. 바쁘신 일정 속에서도 이 자리를 빛내주신 모든 분들께 진심으로 감사드립니다. 오늘 포럼에서는 인공지능과 지속 가능한 성장을 주제로 각 분야 최고 전문가들의 깊이 있는 강연이 이어질 예정입니다. 그럼 지금부터 뜨거운 박수와 함께 첫 번째 세션을 시작하겠습니다!",
+                    "여러분 안녕하십니까! 깊어가는 가을밤, 예술과 낭만이 함께하는 정기 음악회에 오신 여러분을 진심으로 환영합니다. 오늘 무대를 가득 채울 아름다운 선율이 바쁜 일상을 살아가는 여러분께 따뜻한 위로와 쉼표가 되길 바랍니다. 공연 중에는 휴대폰을 진동으로 전환해 주시기 바라며, 설레는 마음으로 첫 번째 연주자를 큰 박수로 맞이해 주십시오!",
+                    "참석자 여러분, 안녕하세요! 스타트업 데모데이 2부 순서를 이어갈 사회자 최현우입니다. 1부에서 열정 가득한 다섯 팀의 발표를 만나보았는데요, 2부에서는 더욱 혁신적인 기술과 아이디어를 가진 팀들이 무대를 기다리고 있습니다. 발표 후에는 투자자분들과의 질의응답 시간도 마련되어 있으니 끝까지 함께해 주시기 바랍니다. 곧바로 시작하겠습니다!"
                 ],
                 interview: [
-                    "안녕하십니까. 문제의 본질을 끝까지 파고들어 실행으로 증명하는 지원자 한지민입니다. 이전 프로젝트에서 팀 내 소통 부재로 일정이 지연되었을 때, 매일 15분 핵심 공유 미팅을 주도해 마감 기한을 지켜낸 경험이 있습니다. 귀사에서도 신뢰받는 동료가 되겠습니다.",
-                    "반갑습니다. 사용자 관점에서 생각하고 데이터로 설득하는 서비스 기획자 지원자 강태양입니다. 저는 고객의 작은 불편도 그냥 지나치지 않고 직접 인터뷰와 프로토타입 테스트를 통해 개선안을 도출해 왔습니다. 입사 후에도 실질적인 성과로 보답하겠습니다.",
-                    "안녕하십니까. 위기 상황에서도 침착하게 대안을 찾아내는 인재 윤소라입니다. 대학 시절 전국 규모 학술 행사를 총괄하며 갑작스러운 장소 변경 위기를 유연한 협상력으로 해결한 바 있습니다. 어떤 환경에서도 팀에 안정감을 주는 구성원이 되겠습니다."
+                    "안녕하십니까. 문제의 본질을 끝까지 파고들어 실행으로 증명하는 지원자 한지민입니다. 이전 프로젝트에서 팀 내 소통 부재로 일정이 지연되었을 때, 저는 매일 아침 15분 핵심 공유 미팅을 주도하고 진행 현황판을 시각화하여 마감 기한을 지켜낸 경험이 있습니다. 입사 후에도 명확한 소통과 끈기 있는 실행력으로 팀에 신뢰를 주는 동료가 되겠습니다.",
+                    "반갑습니다. 사용자 관점에서 생각하고 데이터로 설득하는 서비스 기획자 지원자 강태양입니다. 저는 고객의 작은 불편도 그냥 지나치지 않고 직접 심층 인터뷰와 프로토타입 테스트를 진행해 실질적인 개선안을 도출해 왔습니다. 그 결과 서비스 만족도를 25% 높인 경험이 있습니다. 귀사에서도 고객의 목소리를 가치로 바꾸는 기획자가 되겠습니다.",
+                    "안녕하십니까. 위기 상황에서도 침착하게 대안을 찾아내는 인재 윤소라입니다. 대학 시절 전국 규모 학술 행사를 총괄하며 행사 직전 갑작스러운 장소 변경 위기를 맞았지만, 인근 기관과의 신속한 협상과 동선 재설계로 행사를 성공적으로 마쳤습니다. 어떤 변화 속에서도 유연하게 해법을 제시하며 팀에 안정감을 주는 구성원이 되겠습니다."
                 ]
             },
             long: {
@@ -818,9 +847,10 @@
             }
         };
 
-        // 4. 전역 상태 관리 객체
+        // 4. 전역 상태 관리 객체 (수치 정합성 통일)
         const state = {
-            currentMainView: 'routine-history',
+            currentMainView: 'home',
+            currentYtFilter: 'all',
             practiceMode: 'standard',
             selectedShadowingId: 'sh-1',
             scriptLength: 'medium',
@@ -832,6 +862,7 @@
             fontSize: 20,
             memoryMode: false,
             isPaused: false,
+            isSpeakingTts: false,
             elapsedSeconds: 0,
             timerInterval: null,
             scrollInterval: null,
@@ -843,10 +874,12 @@
             warmupInterval: null,
             audioContext: null,
             noiseNode: null,
+            webcamStream: null,
             mediaRecorder: null,
             audioChunks: [],
             recordedAudioUrl: null,
             bookmarks: ['yt-3'],
+            memos: ['첫 문장 시작 시 미소 띤 밝은 톤 유지하기'],
             history: [
                 {
                     id: 'rec-101',
@@ -856,12 +889,12 @@
                     score: 91,
                     actualSec: 44,
                     targetSec: 45,
-                    cpm: 334,
+                    cpm: 331,
                     fillers: 1,
                     accuracy: 96,
                     sentences: [
                         { text: "안녕하십니까. 오늘 '데이터 기반 고객 경험 혁신' 발표를 맡은 기획팀 김민준입니다.", status: 'good', note: '안정적인 첫인사 톤 (325자/분)' },
-                        { text: "우리는 지난 6개월간 사용자 행동 데이터를 정밀 분석하여 이탈률이 가장 높은 세 가지 지점을 발견했습니다.", status: 'fast', note: '조금 빠른 구간 · 중간 호흡 권장 (368자/분)' },
+                        { text: "우리는 지난 6개월간 사용자 행동 데이터를 정밀 분석하여 이탈률이 가장 높은 세 가지 지점을 발견했습니다.", status: 'fast', note: '조금 빠른 구간 · 중간 호흡 권장 (358자/분)' },
                         { text: "지금부터 그 핵심 원인과 실질적인 개선 전략을 차례대로 말씀드리겠습니다.", status: 'good', note: '명확한 어미 처리 (318자/분)' }
                     ]
                 },
@@ -870,12 +903,12 @@
                     date: '어제 21:05',
                     title: '[쉐도잉] 표준 뉴스 오프닝 & 정확한 받침 발음',
                     mode: '🎬 쉐도잉 · 뉴스 앵커',
-                    score: 88,
-                    actualSec: 29,
-                    targetSec: 30,
-                    cpm: 320,
+                    score: 89,
+                    actualSec: 19,
+                    targetSec: 20,
+                    cpm: 321,
                     fillers: 0,
-                    accuracy: 94,
+                    accuracy: 95,
                     isShadowing: true,
                     sentences: [
                         { text: "안녕하십니까. 오늘의 주요 뉴스입니다.", status: 'good', note: '앵커 톤과 유사한 안정적 시작' },
@@ -889,6 +922,14 @@
 
         // 초기화
         window.onload = function () {
+            // 로컬 스토리지 저장 데이터 복원
+            try {
+                const savedBookmarks = localStorage.getItem('speechlab_bookmarks');
+                if (savedBookmarks) state.bookmarks = JSON.parse(savedBookmarks);
+                const savedMemos = localStorage.getItem('speechlab_memos');
+                if (savedMemos) state.memos = JSON.parse(savedMemos);
+            } catch (e) {}
+
             state.latestReport = {
                 title: state.history[0].title,
                 isPastRecord: false,
@@ -904,10 +945,11 @@
                 prescription: YOUTUBE_DATA[2]
             };
 
-            renderYoutubeList();
+            renderYoutubeList(state.currentYtFilter);
             renderBookmarks();
             renderShadowingPresets();
             loadSampleScript('medium');
+            renderSelfMemos();
             renderReport();
             renderHistory();
         };
@@ -923,7 +965,7 @@
         }
 
         // ==========================================
-        // 1. 메인화면 & 2분할 워크스페이스 전환
+        // 1. 메인화면 & 4개 개별 탭 전환
         // ==========================================
         function enterWorkspace(viewName) {
             document.getElementById('welcome-landing-screen').classList.add('hidden');
@@ -932,27 +974,35 @@
 
         function returnToLanding() {
             exitPrompterSession();
+            stopTtsPreview();
             document.getElementById('welcome-landing-screen').classList.remove('hidden');
         }
 
         function switchMainView(viewName) {
+            stopTtsPreview();
             state.currentMainView = viewName;
-            const vRoutine = document.getElementById('view-routine-history');
-            const vPrompter = document.getElementById('view-prompter-report');
-            const btnRoutine = document.getElementById('nav-btn-routine-history');
-            const btnPrompter = document.getElementById('nav-btn-prompter-report');
 
-            if (viewName === 'routine-history') {
-                vRoutine.classList.remove('hidden');
-                vPrompter.classList.add('hidden');
-                btnRoutine.className = 'flex-1 py-2 px-3 rounded-lg bg-white text-brand-navy font-extrabold text-xs sm:text-sm shadow-2xs transition flex items-center justify-center gap-1.5';
-                btnPrompter.className = 'flex-1 py-2 px-3 rounded-lg text-slate-600 hover:text-brand-navy font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5';
-            } else {
-                vRoutine.classList.add('hidden');
-                vPrompter.classList.remove('hidden');
-                btnPrompter.className = 'flex-1 py-2 px-3 rounded-lg bg-white text-brand-navy font-extrabold text-xs sm:text-sm shadow-2xs transition flex items-center justify-center gap-1.5';
-                btnRoutine.className = 'flex-1 py-2 px-3 rounded-lg text-slate-600 hover:text-brand-navy font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5';
-            }
+            const views = ['home', 'history', 'prompter', 'report'];
+            views.forEach(v => {
+                const viewEl = document.getElementById(`view-${v}`);
+                const btnEl = document.getElementById(`nav-btn-${v}`);
+                if (!viewEl || !btnEl) return;
+
+                if (v === viewName) {
+                    viewEl.classList.remove('hidden');
+                    btnEl.className = 'py-2 px-1.5 sm:px-3 rounded-lg bg-white text-brand-navy font-extrabold text-[11px] sm:text-sm shadow-sm transition flex items-center justify-center gap-1 truncate';
+                } else {
+                    viewEl.classList.add('hidden');
+                    btnEl.className = 'py-2 px-1.5 sm:px-3 rounded-lg text-slate-600 hover:text-brand-navy font-bold text-[11px] sm:text-sm transition flex items-center justify-center gap-1 truncate';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openShadowingQuickly() {
+            switchMainView('prompter');
+            setPracticeMode('shadowing');
         }
 
         // ==========================================
@@ -1018,6 +1068,16 @@
             document.getElementById('warmup-step-badge').textContent = step.badge;
             document.getElementById('warmup-title').textContent = step.title;
             document.getElementById('warmup-desc').textContent = step.desc;
+
+            // 진행 바 업데이트
+            [0, 1, 2].forEach(idx => {
+                const bar = document.getElementById(`warmup-bar-${idx}`);
+                if (!bar) return;
+                bar.className = idx <= state.warmupStep
+                    ? 'h-1.5 rounded-full bg-brand-sky transition-all'
+                    : 'h-1.5 rounded-full bg-slate-200 transition-all';
+            });
+
             const m = String(Math.floor(state.warmupSecondsLeft / 60)).padStart(2, '0');
             const s = String(state.warmupSecondsLeft % 60).padStart(2, '0');
             document.getElementById('warmup-timer-display').textContent = `${m}:${s}`;
@@ -1027,17 +1087,18 @@
         // 3. 유튜브 큐레이션 & 북마크 모달
         // ==========================================
         function filterYoutube(tag) {
+            state.currentYtFilter = tag;
             document.querySelectorAll('.yt-filter-btn').forEach(btn => {
                 if (btn.dataset.tag === tag) {
-                    btn.className = 'yt-filter-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-brand-deep text-white transition';
+                    btn.className = 'yt-filter-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-brand-deep text-white border border-brand-deep transition';
                 } else {
-                    btn.className = 'yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                    btn.className = 'yt-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
                 }
             });
             renderYoutubeList(tag);
         }
 
-        function renderYoutubeList(filterTag = 'all') {
+        function renderYoutubeList(filterTag = state.currentYtFilter) {
             const container = document.getElementById('youtube-card-list');
             const filtered = filterTag === 'all' ? YOUTUBE_DATA : YOUTUBE_DATA.filter(item => item.tag === filterTag);
 
@@ -1075,7 +1136,10 @@
                 state.bookmarks.push(id);
                 showToast('🔖 나만의 훈련 보관함에 저장되었습니다!');
             }
-            renderYoutubeList();
+            try {
+                localStorage.setItem('speechlab_bookmarks', JSON.stringify(state.bookmarks));
+            } catch (e) {}
+            renderYoutubeList(state.currentYtFilter);
             renderBookmarks();
         }
 
@@ -1115,7 +1179,7 @@
 
             const iframeEl = document.getElementById('modal-yt-iframe');
             const fallbackEl = document.getElementById('modal-video-player');
-            iframeEl.src = `https://www.youtube.com/embed/${yt.embedId}?rel=0`;
+            iframeEl.src = `https://www.youtube.com/embed/${yt.embedId}?autoplay=1&rel=0`;
             iframeEl.classList.remove('hidden');
             fallbackEl.classList.add('hidden');
 
@@ -1140,11 +1204,17 @@
         }
 
         // ==========================================
-        // 4. 훈련 기록 렌더링 & 과거 리포트 불러오기
+        // 4. 훈련 기록 렌더링 & 동적 통계 계산
         // ==========================================
         function renderHistory() {
             const container = document.getElementById('history-list-container');
-            document.getElementById('stat-total-count').textContent = `${state.history.length + 10}회`;
+            const totalCount = state.history.length + 10;
+            const avgScore = Math.round(state.history.reduce((acc, cur) => acc + cur.score, 0) / state.history.length);
+            const avgCpm = Math.round(state.history.reduce((acc, cur) => acc + cur.cpm, 0) / state.history.length);
+
+            document.getElementById('stat-total-count').textContent = `${totalCount}회`;
+            document.getElementById('stat-avg-score').textContent = `${avgScore}점`;
+            document.getElementById('stat-avg-cpm').textContent = `${avgCpm}자`;
 
             container.innerHTML = state.history.map(rec => `
                 <div onclick="loadPastReport('${rec.id}')" class="cursor-pointer p-3 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-sky-50/70 hover:border-brand-sky/60 transition flex items-center justify-between gap-2.5">
@@ -1183,14 +1253,63 @@
                 prescription: rec.cpm > 350 ? YOUTUBE_DATA[2] : YOUTUBE_DATA[1]
             };
             renderReport();
-            switchMainView('prompter-report');
+            switchMainView('report');
             showToast(`📊 '${rec.title}' 리포트를 불러왔습니다.`);
         }
 
         // ==========================================
-        // 5. 실전 프롬프터 & 예시 영상 쉐도잉 / 실시간 녹음
+        // 5. AI 표준 속도 미리듣기 (Web Speech API TTS)
+        // ==========================================
+        function toggleTtsPreview() {
+            if (!('speechSynthesis' in window)) {
+                showToast('현재 브라우저에서는 음성 미리듣기를 지원하지 않습니다.');
+                return;
+            }
+            if (state.isSpeakingTts) {
+                stopTtsPreview();
+                return;
+            }
+
+            const raw = document.getElementById('script-input').value.trim();
+            if (!raw) {
+                showToast('미리들을 대본을 먼저 입력해 주세요.');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(raw.replace(/\//g, ', '));
+            utterance.lang = 'ko-KR';
+            utterance.rate = 1.02;
+
+            const btn = document.getElementById('tts-preview-btn');
+            utterance.onstart = () => {
+                state.isSpeakingTts = true;
+                btn.innerHTML = '<span>⏹ 미리듣기 중지</span>';
+                btn.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+            };
+            utterance.onend = () => stopTtsPreview();
+            utterance.onerror = () => stopTtsPreview();
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopTtsPreview() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            state.isSpeakingTts = false;
+            const btn = document.getElementById('tts-preview-btn');
+            if (btn) {
+                btn.innerHTML = '<span>🔊 표준 속도 미리듣기</span>';
+                btn.classList.remove('bg-rose-50', 'text-rose-700', 'border-rose-200');
+            }
+        }
+
+        // ==========================================
+        // 6. 실전 프롬프터 & 예시 영상 쉐도잉 / 실시간 녹음
         // ==========================================
         function setPracticeMode(mode) {
+            stopTtsPreview();
             state.practiceMode = mode;
             const stdBtn = document.getElementById('mode-btn-standard');
             const shdBtn = document.getElementById('mode-btn-shadowing');
@@ -1201,13 +1320,13 @@
 
             if (mode === 'shadowing') {
                 stdBtn.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-brand-deep font-bold text-xs transition';
-                shdBtn.className = 'py-2 px-3 rounded-lg bg-white text-brand-deep font-extrabold text-xs shadow-2xs transition flex items-center justify-center gap-1';
+                shdBtn.className = 'py-2 px-3 rounded-lg bg-white text-brand-deep font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-1';
                 shdPanel.classList.remove('hidden');
                 lenGroup.classList.add('hidden');
                 themeBar.classList.add('hidden');
                 selectShadowingExample(state.selectedShadowingId);
             } else {
-                stdBtn.className = 'py-2 px-3 rounded-lg bg-white text-brand-deep font-extrabold text-xs shadow-2xs transition';
+                stdBtn.className = 'py-2 px-3 rounded-lg bg-white text-brand-deep font-extrabold text-xs shadow-sm transition';
                 shdBtn.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-brand-deep font-bold text-xs transition flex items-center justify-center gap-1';
                 shdPanel.classList.add('hidden');
                 lenGroup.classList.remove('hidden');
@@ -1223,7 +1342,7 @@
             container.innerHTML = SHADOWING_EXAMPLES.map(item => {
                 const isSelected = item.id === state.selectedShadowingId;
                 return `
-                    <button onclick="selectShadowingExample('${item.id}')" class="text-left p-2.5 rounded-xl border transition ${isSelected ? 'bg-brand-deep text-white border-brand-deep shadow-xs' : 'bg-white hover:bg-sky-50/70 text-slate-700 border-sky-200/80'}">
+                    <button onclick="selectShadowingExample('${item.id}')" class="text-left p-2.5 rounded-xl border transition ${isSelected ? 'bg-brand-deep text-white border-brand-deep shadow-sm' : 'bg-white hover:bg-sky-50/70 text-slate-700 border-sky-200/80'}">
                         <div class="text-[10px] font-bold ${isSelected ? 'text-sky-300' : 'text-brand-sky'}">${item.tag}</div>
                         <div class="text-xs font-extrabold mt-0.5 line-clamp-1">${item.title}</div>
                     </button>
@@ -1259,7 +1378,7 @@
 
             const iframeEl = document.getElementById('modal-yt-iframe');
             const fallbackEl = document.getElementById('modal-video-player');
-            iframeEl.src = `https://www.youtube.com/embed/${item.embedId}?rel=0`;
+            iframeEl.src = `https://www.youtube.com/embed/${item.embedId}?autoplay=1&rel=0`;
             iframeEl.classList.remove('hidden');
             fallbackEl.classList.add('hidden');
 
@@ -1272,24 +1391,23 @@
         }
 
         function loadSampleScript(lengthType) {
+            stopTtsPreview();
             state.scriptLength = lengthType;
             const badgeEl = document.getElementById('script-length-badge');
             const themeGroup = document.getElementById('theme-selector-group');
             const rerollLabel = document.getElementById('reroll-btn-label');
 
-            // 분량 버튼 활성 스타일 업데이트
             ['short', 'medium', 'long'].forEach(len => {
                 const btn = document.getElementById(`len-btn-${len}`);
                 if (!btn) return;
                 if (len === lengthType) {
-                    btn.className = 'len-preset-btn py-2.5 px-3 rounded-xl border-2 border-brand-sky bg-sky-50 text-brand-deep font-extrabold text-xs transition flex flex-col items-center gap-0.5 shadow-2xs';
+                    btn.className = 'len-preset-btn py-2.5 px-3 rounded-xl border-2 border-brand-sky bg-sky-50 text-brand-deep font-extrabold text-xs transition flex flex-col items-center gap-0.5 shadow-sm';
                 } else {
                     btn.className = 'len-preset-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50/70 text-slate-700 font-bold text-xs transition flex flex-col items-center gap-0.5';
                 }
             });
 
             if (lengthType === 'short') {
-                // 단문: 드라마 명대사 중복 없이 랜덤 출제
                 const list = SAMPLE_SCRIPTS.shortDrama;
                 let idx = Math.floor(Math.random() * list.length);
                 if (list.length > 1 && idx === state.lastScriptIndex.short) {
@@ -1303,11 +1421,13 @@
                 if (themeGroup) themeGroup.classList.add('opacity-40', 'pointer-events-none');
                 if (rerollLabel) rerollLabel.textContent = '🎲 다른 드라마 대사 뽑기';
 
-                document.getElementById('target-min').value = 0;
-                document.getElementById('target-sec').value = 15;
-                document.getElementById('target-sec-slider').value = 15;
+                // 글자 수에 비례한 자연스러운 목표 시간 자동 세팅 (약 320자/분 기준)
+                const cleanLen = chosen.text.replace(/\s+/g, '').length;
+                const autoSec = Math.max(10, Math.round((cleanLen / 320) * 60));
+                document.getElementById('target-min').value = Math.floor(autoSec / 60);
+                document.getElementById('target-sec').value = autoSec % 60;
+                document.getElementById('target-sec-slider').value = autoSec;
             } else {
-                // 중문 / 장문: 선택한 주제 테마 내 다중 대본 랜덤 출제
                 if (themeGroup) themeGroup.classList.remove('opacity-40', 'pointer-events-none');
                 if (rerollLabel) rerollLabel.textContent = '🎲 다른 대본 뽑기';
 
@@ -1367,6 +1487,20 @@
             const cpm = cleanLength > 0 ? Math.round((cleanLength / totalSeconds) * 60) : 330;
             state.targetCpm = cpm;
             document.getElementById('recommended-cpm').textContent = cpm;
+
+            const badge = document.getElementById('pace-status-badge');
+            if (badge) {
+                if (cpm > 380) {
+                    badge.textContent = '(다소 빠름)';
+                    badge.className = 'ml-1 text-[10px] font-bold text-rose-600';
+                } else if (cpm < 260) {
+                    badge.textContent = '(여유로운 호흡)';
+                    badge.className = 'ml-1 text-[10px] font-bold text-amber-600';
+                } else {
+                    badge.textContent = '(표준 아나운서 페이스)';
+                    badge.className = 'ml-1 text-[10px] font-bold text-emerald-600';
+                }
+            }
         }
 
         function setEnvironmentMode(mode) {
@@ -1406,9 +1540,7 @@
                 filter.connect(state.audioContext.destination);
                 whiteNoise.start(0);
                 state.noiseNode = whiteNoise;
-            } catch (e) {
-                console.warn('오디오 시뮬레이션 생략:', e);
-            }
+            } catch (e) {}
         }
 
         function stopHallAmbience() {
@@ -1419,6 +1551,32 @@
             if (state.audioContext) {
                 try { state.audioContext.close(); } catch (e) {}
                 state.audioContext = null;
+            }
+        }
+
+        // 면접시선 웹캠 미리보기 시작/종료
+        async function startInterviewWebcam() {
+            const pip = document.getElementById('interview-webcam-pip');
+            const video = document.getElementById('interview-webcam-video');
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                state.webcamStream = stream;
+                video.srcObject = stream;
+                pip.classList.remove('hidden');
+            } catch (e) {
+                pip.classList.add('hidden');
+            }
+        }
+
+        function stopInterviewWebcam() {
+            const pip = document.getElementById('interview-webcam-pip');
+            const video = document.getElementById('interview-webcam-video');
+            if (pip) pip.classList.add('hidden');
+            if (video) video.srcObject = null;
+            if (state.webcamStream) {
+                state.webcamStream.getTracks().forEach(t => t.stop());
+                state.webcamStream = null;
             }
         }
 
@@ -1440,9 +1598,7 @@
                     stream.getTracks().forEach(track => track.stop());
                 };
                 state.mediaRecorder.start();
-            } catch (err) {
-                console.info('마이크 권한 미허용 시 타이머 기반 분석으로 진행됩니다.');
-            }
+            } catch (err) {}
         }
 
         function stopAudioRecording() {
@@ -1451,6 +1607,7 @@
             clearInterval(state.countdownInterval);
             clearInterval(state.gazeInterval);
             stopHallAmbience();
+            stopInterviewWebcam();
 
             if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
                 try { state.mediaRecorder.stop(); } catch (e) {}
@@ -1458,6 +1615,7 @@
         }
 
         function startPrompterSession() {
+            stopTtsPreview();
             const text = document.getElementById('script-input').value.trim();
             if (!text) {
                 showToast('연습할 대본을 먼저 입력해 주세요.');
@@ -1473,7 +1631,6 @@
             document.getElementById('prompter-setup-view').classList.add('hidden');
             document.getElementById('prompter-live-view').classList.remove('hidden');
 
-            // 쉐도잉 모드인 경우 상단에 예시 영상 플레이어 임베드 표시
             const shdBox = document.getElementById('live-shadowing-player-box');
             const shdIframe = document.getElementById('live-shadowing-iframe');
             const guideLine = document.getElementById('prompter-guide-line');
@@ -1500,10 +1657,10 @@
             const tSec = String(state.targetTotalSeconds % 60).padStart(2, '0');
             document.getElementById('live-target-time').textContent = `${tMin}:${tSec}`;
 
-            // 현장 시뮬레이션 UI 세팅
             const gazeBar = document.getElementById('interview-gaze-bar');
             if (state.environmentMode === 'interview') {
                 gazeBar.classList.remove('hidden');
+                startInterviewWebcam();
                 const prompts = [
                     '면접관 3명이 시선을 집중하고 있습니다',
                     '핵심 키워드를 또렷하게 강조해 주세요',
@@ -1521,7 +1678,6 @@
             renderPrompterText();
             scrollBox.scrollTop = 0;
 
-            // 3·2·1 카운트다운 오버레이 실행 후 스크롤·녹음 시작
             const overlay = document.getElementById('countdown-overlay');
             const numEl = document.getElementById('countdown-number');
             let count = 3;
@@ -1546,7 +1702,6 @@
             }
             startAudioRecording();
 
-            // 경과 타이머
             state.timerInterval = setInterval(() => {
                 if (state.isPaused) return;
                 state.elapsedSeconds++;
@@ -1555,7 +1710,6 @@
                 document.getElementById('live-elapsed-time').textContent = `${m}:${s}`;
             }, 1000);
 
-            // 목표 시간에 맞춘 자동 스크롤
             const scrollBox = document.getElementById('prompter-scroll-box');
             const maxScroll = Math.max(80, scrollBox.scrollHeight - scrollBox.clientHeight);
             const stepPx = maxScroll / (state.targetTotalSeconds * 20);
@@ -1576,7 +1730,6 @@
                     .replace(/\//g, '<span class="text-sky-400 font-extrabold mx-1">/</span>')
                     .replace(/\n/g, '<br>');
             } else {
-                // 암기 모드: 일부 어절을 블러 처리
                 const words = raw.split(/\s+/);
                 display.innerHTML = words.map((w, idx) => {
                     if (idx % 3 === 1 && w.length > 1) {
@@ -1659,7 +1812,6 @@
 
                 state.latestReport = reportObj;
 
-                // 훈련 기록에 자동 누적
                 state.history.unshift({
                     id: `rec-${Date.now()}`,
                     date: '방금 전',
@@ -1681,12 +1833,13 @@
 
                 document.getElementById('prompter-live-view').classList.add('hidden');
                 document.getElementById('prompter-setup-view').classList.remove('hidden');
+                switchMainView('report');
                 showToast('📊 AI 스피치 분석 리포트가 생성되었습니다!');
             }, 250);
         }
 
         // ==========================================
-        // 6. AI 분석 리포트 렌더링 & 셀프 메모
+        // 7. AI 분석 리포트 렌더링 & 셀프 메모
         // ==========================================
         function renderReport() {
             const r = state.latestReport;
@@ -1696,7 +1849,6 @@
             document.getElementById('report-title').textContent = r.title;
             document.getElementById('report-score').innerHTML = `${r.score}<span class="text-sm font-bold text-slate-400 ml-0.5">점</span>`;
 
-            // 녹음 오디오 플레이어 & 쉐도잉 비교 배너 업데이트
             const playerEl = document.getElementById('recorded-audio-player');
             const statusEl = document.getElementById('audio-playback-status');
             const compareBar = document.getElementById('shadowing-compare-bar');
@@ -1730,22 +1882,22 @@
 
             document.getElementById('report-filler-val').textContent = `${r.fillers}회 / ${r.accuracy}%`;
 
-            // 문장별 피드백 카드
-            document.getElementById('report-sentence-feedback').innerHTML = r.sentences.map(s => {
-                let badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            // 문장별 피드백 카드 (클릭/터치 하이라이트 지원)
+            document.getElementById('report-sentence-feedback').innerHTML = r.sentences.map((s, idx) => {
+                let badgeClass = 'bg-emerald-50 text-emerald-700';
                 let label = '적정';
                 if (s.status === 'fast') {
-                    badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+                    badgeClass = 'bg-rose-50 text-rose-700';
                     label = '빠름';
                 } else if (s.status === 'slow') {
-                    badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+                    badgeClass = 'bg-amber-50 text-amber-700';
                     label = '여유';
                 }
                 return `
-                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                    <div onclick="highlightSentenceCard(this)" class="sentence-card cursor-pointer p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50/50 border border-slate-200/80 space-y-1 transition">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded border ${badgeClass}">${label}</span>
-                            <span class="text-[10px] text-slate-500">${s.note}</span>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${badgeClass}">${label}</span>
+                            <span class="text-[10px] text-slate-500 font-medium">${s.note}</span>
                         </div>
                         <p class="text-xs text-slate-800 leading-relaxed">${s.text}</p>
                     </div>
@@ -1760,16 +1912,39 @@
             }
         }
 
+        function highlightSentenceCard(el) {
+            document.querySelectorAll('.sentence-card').forEach(card => {
+                card.classList.remove('ring-2', 'ring-brand-sky', 'bg-sky-50/70');
+            });
+            el.classList.add('ring-2', 'ring-brand-sky', 'bg-sky-50/70');
+        }
+
+        function renderSelfMemos() {
+            const ul = document.getElementById('self-memo-list');
+            if (!ul) return;
+            ul.innerHTML = state.memos.map((memo, idx) => `
+                <li class="flex items-center justify-between gap-2 py-0.5">
+                    <span>• ${memo}</span>
+                    <button onclick="deleteSelfMemo(${idx})" class="text-[10px] text-amber-700/60 hover:text-rose-600 px-1" title="삭제">✕</button>
+                </li>
+            `).join('');
+        }
+
         function addSelfMemo() {
             const input = document.getElementById('self-memo-input');
             const val = input.value.trim();
             if (!val) return;
-            const ul = document.getElementById('self-memo-list');
-            const li = document.createElement('li');
-            li.textContent = `• ${val}`;
-            ul.appendChild(li);
+            state.memos.push(val);
+            try { localStorage.setItem('speechlab_memos', JSON.stringify(state.memos)); } catch (e) {}
+            renderSelfMemos();
             input.value = '';
-            showToast('✍️ 셀프 메모가 저장되었습니다.');
+            showToast('✍️ 회고 메모가 저장되었습니다.');
+        }
+
+        function deleteSelfMemo(idx) {
+            state.memos.splice(idx, 1);
+            try { localStorage.setItem('speechlab_memos', JSON.stringify(state.memos)); } catch (e) {}
+            renderSelfMemos();
         }
     </script>
 </body>
